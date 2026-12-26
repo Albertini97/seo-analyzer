@@ -9,14 +9,14 @@ from __future__ import annotations
 
 import base64
 import io
+from datetime import datetime
 from urllib.parse import urlparse
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_CENTER, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
-from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import (
     HRFlowable,
@@ -98,7 +98,7 @@ def build_pdf_reportlab(d: dict) -> bytes:
     score_bg = GREEN_BG if score >= 80 else YEL_BG if score >= 60 else RED_BG
     score_txt = GREEN_TXT if score >= 80 else YEL_TXT if score >= 60 else RED_TXT
     score_label = 'Buen SEO' if score >= 80 else 'SEO mejorable' if score >= 60 else 'SEO deficiente'
-    now = d.get('now') or __import__('datetime').datetime.now().strftime("%d/%m/%Y  %H:%M")
+    now = d.get('now') or datetime.now().strftime("%d/%m/%Y  %H:%M")
     domain = urlparse(d.get('url', '')).netloc
 
     def S(name, **kw):
@@ -121,10 +121,6 @@ def build_pdf_reportlab(d: dict) -> bytes:
     s_tag = S('tg', fontName='Helvetica-Bold', fontSize=7, textColor=WHITE, alignment=TA_CENTER)
     s_exec_title = S('et', fontName='Helvetica-Bold', fontSize=9, textColor=DARK, spaceAfter=5, spaceBefore=4)
 
-    def tag_cell(text, bg, fg):
-        return Table([[Paragraph(text, S('tgi', fontName='Helvetica-Bold', fontSize=7, textColor=fg, alignment=TA_CENTER))]],
-                     colWidths=[2.2 * cm]).__class__
-
     def section_header(title, color=GREEN):
         d2 = Table([[Paragraph(title, s_section)]], colWidths=[17 * cm])
         d2.setStyle(TableStyle([
@@ -133,18 +129,6 @@ def build_pdf_reportlab(d: dict) -> bytes:
             ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
         ]))
         return d2
-
-    def mini_bar(pct, color, width=16 * cm):
-        filled = max(0.5, min(pct / 100, 1)) * width
-        empty = width - filled
-        bar = Table([['', '']], colWidths=[filled, max(empty, 0.1)])
-        bar.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (0, 0), color),
-            ('BACKGROUND', (1, 0), (1, 0), BORDER),
-            ('ROWHEIGHT', (0, 0), (-1, -1), 7),
-            ('PADDING', (0, 0), (-1, -1), 0),
-        ]))
-        return bar
 
     def area_row(label, pct):
         c = GREEN if pct >= 75 else YELLOW if pct >= 50 else RED
