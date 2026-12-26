@@ -1061,7 +1061,7 @@ function renderCompare(a, b) {
         <div class="compare-row-item"><span class="compare-key">Tamaño HTML</span><span class="compare-val">${a.performance.size_kb} KB</span></div>
         <div class="compare-row-item"><span class="compare-key">Imágenes sin alt</span><span class="compare-val ${iA}">${a.images.without_alt}</span></div>
         <div class="compare-row-item"><span class="compare-key">Links internos</span><span class="compare-val ${lA}">${a.links.internal_count}</span></div>
-        <div class="compare-row-item"><span class="compare-key">Título</span><span class="compare-val">${a.title.length} chars</span></div>
+        <div class="compare-row-item"><span class="compare-key">Título</span><span class="compare-val">${a.title.text.length} chars</span></div>
         <div class="compare-row-item"><span class="compare-key">H1</span><span class="compare-val">${a.headings.headings.h1.length}</span></div>
         <div class="compare-row-item"><span class="compare-key">HTTPS</span><span class="compare-val ${a.technical.https?'better':'worse'}">${a.technical.https?'✅':'❌'}</span></div>
         <div class="compare-row-item"><span class="compare-key">Canonical</span><span class="compare-val ${a.technical.canonical?'better':'worse'}">${a.technical.canonical?'✅':'❌'}</span></div>
@@ -1074,7 +1074,7 @@ function renderCompare(a, b) {
         <div class="compare-row-item"><span class="compare-key">Tamaño HTML</span><span class="compare-val">${b.performance.size_kb} KB</span></div>
         <div class="compare-row-item"><span class="compare-key">Imágenes sin alt</span><span class="compare-val ${iB}">${b.images.without_alt}</span></div>
         <div class="compare-row-item"><span class="compare-key">Links internos</span><span class="compare-val ${lB}">${b.links.internal_count}</span></div>
-        <div class="compare-row-item"><span class="compare-key">Título</span><span class="compare-val">${b.title.length} chars</span></div>
+        <div class="compare-row-item"><span class="compare-key">Título</span><span class="compare-val">${b.title.text.length} chars</span></div>
         <div class="compare-row-item"><span class="compare-key">H1</span><span class="compare-val">${b.headings.headings.h1.length}</span></div>
         <div class="compare-row-item"><span class="compare-key">HTTPS</span><span class="compare-val ${b.technical.https?'better':'worse'}">${b.technical.https?'✅':'❌'}</span></div>
         <div class="compare-row-item"><span class="compare-key">Canonical</span><span class="compare-val ${b.technical.canonical?'better':'worse'}">${b.technical.canonical?'✅':'❌'}</span></div>
