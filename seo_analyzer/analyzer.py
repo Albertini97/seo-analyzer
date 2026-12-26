@@ -643,10 +643,19 @@ def analyze_multi(urls: list[str], client: HttpClient | None = None, include_pag
         return {"error": "No se encontraron URLs válidas", "results": [], "summary": {}}
 
     results = []
+    # requests.Session no es garantizado thread-safe bajo cargas concurrentes,
+    # así que cada worker construye su propio HttpClient clonando la configuracion
+    # del cliente compartido. Los clientes "duck-typed" inyectados (tests) se usan
+    # tal cual para conservar la inyectabilidad sin tocar la red.
+    def _analyze_one(u: str) -> dict:
+        if isinstance(c, HttpClient):
+            worker = HttpClient(timeout=c.timeout, max_redirects=c.max_redirects)
+        else:
+            worker = c
+        return analyze_single_url(u, worker, include_pagespeed)
+
     with ThreadPoolExecutor(max_workers=min(len(cleaned), 8)) as pool:
-        future_to_url = {
-            pool.submit(analyze_single_url, u, c, include_pagespeed): u for u in cleaned
-        }
+        future_to_url = {pool.submit(_analyze_one, u): u for u in cleaned}
         for future in as_completed(future_to_url):
             results.append(future.result())
     # Mantener el orden original de las URLs.

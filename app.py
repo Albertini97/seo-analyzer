@@ -23,11 +23,10 @@ app = Flask(__name__)
 CORS(app)
 
 # API key opcional de PageSpeed (se lee de variable de entorno).
-PAGESPEED_KEY = os.environ.get("PAGESPEED_KEY", "")
-if PAGESPEED_KEY:
-    from seo_analyzer.analyzer import PAGESPEED_API  # noqa: F401  (used indirectly via module)
+# Se inyecta en el analizador solo cuando se define; fetch_pagespeed la usa si existe.
+if os.environ.get("PAGESPEED_KEY"):
     import seo_analyzer.analyzer as _an
-    _an.PAGESPEED_KEY = PAGESPEED_KEY
+    _an.PAGESPEED_KEY = os.environ["PAGESPEED_KEY"]
 
 
 @app.route("/")
